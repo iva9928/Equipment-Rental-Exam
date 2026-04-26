@@ -29,9 +29,7 @@ public class RentalController : Controller
 
         if (equipmentId != null)
         {
-            equipment = equipment
-                .Where(e => e.Id == equipmentId)
-                .ToList();
+            equipment = equipment.Where(e => e.Id == equipmentId).ToList();
         }
 
         ViewBag.Equipment = equipment;
@@ -39,6 +37,7 @@ public class RentalController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
         DateTime StartDate,
         DateTime EndDate,
@@ -48,9 +47,22 @@ public class RentalController : Controller
     {
         var user = await _userManager.GetUserAsync(User);
 
+        if (user == null)
+            return RedirectToAction("Login", "Account");
+
+        if (StartDate >= EndDate)
+        {
+            ModelState.AddModelError("", "End date must be after start date.");
+        }
+
         if (equipmentIds == null || equipmentIds.Count == 0)
         {
             ModelState.AddModelError("", "Select at least one item.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            ViewBag.Equipment = await _equipmentService.GetAllAsync(null);
             return View();
         }
 
@@ -66,6 +78,8 @@ public class RentalController : Controller
 
         for (int i = 0; i < equipmentIds.Count; i++)
         {
+            if (i >= quantities.Count) continue;
+
             if (quantities[i] <= 0) continue;
 
             request.Items.Add(new RentalRequestItem
@@ -83,6 +97,10 @@ public class RentalController : Controller
     public async Task<IActionResult> MyRequests()
     {
         var user = await _userManager.GetUserAsync(User);
+
+        if (user == null)
+            return RedirectToAction("Login", "Account");
+
         var data = await _service.GetUserRequests(user.Id);
 
         return View(data);

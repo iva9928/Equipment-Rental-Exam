@@ -3,21 +3,52 @@
 <h2>All Requests</h2>
 
 <table class="table">
-    <tr>
-        <th>User</th>
-        <th>Status</th>
-        <th>Actions</th>
-    </tr>
-
-    @foreach (var r in Model)
-    {
+    <thead>
         <tr>
-            <td>@r.UserId</td>
-            <td>@r.Status</td>
-            <td>
-                <a href="/Admin/Approve/@r.Id" class="btn btn-success btn-sm">Approve</a>
-                <a href="/Admin/Reject/@r.Id" class="btn btn-danger btn-sm">Reject</a>
-            </td>
+            <th>User</th>
+            <th>Period</th>
+            <th>Items</th>
+            <th>Status</th>
+            <th>Actions</th>
         </tr>
-    }
+    </thead>
+
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.User?.Email</td>
+
+                <td>
+                    @r.StartDate.ToShortDateString() -
+                    @r.EndDate.ToShortDateString()
+                </td>
+
+                <td>
+                    @foreach (var item in r.Items)
+                    {
+                        <div>
+                            @item.EquipmentItem.Name (x @item.Quantity)
+                        </div>
+                    }
+                </td>
+
+                <td>@r.Status</td>
+
+                <td>
+                    @if (r.Status == "Pending")
+                    {
+                        <a href="/Admin/Approve/@r.Id" class="btn btn-success btn-sm">Approve</a>
+                        <a href="/Admin/Reject/@r.Id" class="btn btn-danger btn-sm">Reject</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
 </table>
+
+
+
+
+
+

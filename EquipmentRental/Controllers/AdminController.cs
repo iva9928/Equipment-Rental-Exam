@@ -1,4 +1,5 @@
 ﻿using EquipmentRental.Data;
+using EquipmentRental.Models;
 using EquipmentRental.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -46,5 +47,23 @@ public class AdminController : Controller
     {
         await _service.ChangeStatus(id, "Rejected");
         return RedirectToAction(nameof(AllRequests));
+    }
+    public IActionResult Users()
+    {
+        var users = _context.Users.ToList();
+        return View(users);
+    }
+
+    public async Task<IActionResult> DeleteUser(string id)
+    {
+        var user = await _context.Users.FindAsync(id);
+
+        if (user != null)
+        {
+            _context.Users.Remove(user);
+            await _context.SaveChangesAsync();
+        }
+
+        return RedirectToAction(nameof(Users));
     }
 }

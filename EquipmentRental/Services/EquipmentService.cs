@@ -17,8 +17,10 @@ public class EquipmentService
     {
         var query = _context.EquipmentItems.AsQueryable();
 
-        if (!string.IsNullOrEmpty(search))
-            query = query.Where(x => x.Name.Contains(search));
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(x => x.Name.ToLower().Contains(search.ToLower()));
+        }
 
         return await query.ToListAsync();
     }

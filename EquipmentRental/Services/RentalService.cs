@@ -23,7 +23,7 @@ public class RentalService
     {
         return await _context.RentalRequests
             .Include(r => r.Items)
-            .ThenInclude(i => i.EquipmentItem)
+                .ThenInclude(i => i.EquipmentItem)
             .Where(r => r.UserId == userId)
             .ToListAsync();
     }
@@ -31,8 +31,9 @@ public class RentalService
     public async Task<List<RentalRequest>> GetAllAsync()
     {
         return await _context.RentalRequests
+            .Include(r => r.User) 
             .Include(r => r.Items)
-            .ThenInclude(i => i.EquipmentItem)
+                .ThenInclude(i => i.EquipmentItem)
             .ToListAsync();
     }
 
@@ -40,10 +41,11 @@ public class RentalService
     {
         var request = await _context.RentalRequests.FindAsync(id);
 
-        if (request != null)
-        {
-            request.Status = status;
-            await _context.SaveChangesAsync();
-        }
+        if (request == null)
+            return;
+
+        request.Status = status;
+
+        await _context.SaveChangesAsync();
     }
 }
