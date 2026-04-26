@@ -1,0 +1,29 @@
+﻿@model List<EquipmentRental.Models.RentalRequest>
+
+<h2 class="mb-4">My Requests</h2>
+
+@foreach (var r in Model)
+{
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+
+            <h5>
+                @r.StartDate.ToShortDateString() - @r.EndDate.ToShortDateString()
+            </h5>
+
+            <span class="badge 
+                @(r.Status == "Pending" ? "bg-warning" :
+                  r.Status == "Approved" ? "bg-success" : "bg-danger")">
+                @r.Status
+            </span>
+
+            <hr />
+
+            @foreach (var i in r.Items)
+            {
+                <div>• @i.EquipmentItem.Name (x @i.Quantity)</div>
+            }
+
+        </div>
+    </div>
+}

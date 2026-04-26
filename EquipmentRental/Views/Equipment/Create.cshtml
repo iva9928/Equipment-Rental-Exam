@@ -1,0 +1,31 @@
+﻿@model EquipmentRental.Models.EquipmentItem
+
+<h2>Add Equipment</h2>
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input asp-for="Name" class="form-control" placeholder="Name" />
+    <br />
+
+    <input asp-for="Description" class="form-control" placeholder="Description" />
+    <br />
+
+    <input asp-for="Quantity" type="number" class="form-control" placeholder="Quantity" />
+    <br />
+
+    <input asp-for="ImageUrl" class="form-control" placeholder="Image URL" />
+    <br />
+
+    <select asp-for="Condition" class="form-control">
+        <option value="New">New</option>
+        <option value="Used">Used</option>
+        <option value="For Repair">For Repair</option>
+    </select>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Add</button>
+
+</form>

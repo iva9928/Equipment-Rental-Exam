@@ -1,0 +1,15 @@
+﻿@model EquipmentRental.Models.EquipmentItem
+
+<h2>Edit Equipment</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <input asp-for="Name" class="form-control mb-2" />
+    <input asp-for="Description" class="form-control mb-2" />
+    <input asp-for="Quantity" type="number" class="form-control mb-2" />
+    <input asp-for="ImageUrl" class="form-control mb-2" />
+    <input asp-for="Condition" class="form-control mb-2" />
+
+    <button class="btn btn-primary">Update</button>
+</form>

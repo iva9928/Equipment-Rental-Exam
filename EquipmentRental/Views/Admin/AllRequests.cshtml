@@ -1,0 +1,23 @@
+﻿@model List<EquipmentRental.Models.RentalRequest>
+
+<h2>All Requests</h2>
+
+<table class="table">
+    <tr>
+        <th>User</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.UserId</td>
+            <td>@r.Status</td>
+            <td>
+                <a href="/Admin/Approve/@r.Id" class="btn btn-success btn-sm">Approve</a>
+                <a href="/Admin/Reject/@r.Id" class="btn btn-danger btn-sm">Reject</a>
+            </td>
+        </tr>
+    }
+</table>
